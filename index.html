@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador Web Interactivo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Cotizador de Proyectos Web</h1>
+      <p>Selecciona el tipo de sitio y los extras para calcular el presupuesto al instante.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Panel de Configuración -->
+      <section class="card">
+        <h2>1. Tipo de Proyecto</h2>
+        <div class="options-group" id="project-types">
+          <label class="option-card">
+            <input type="radio" name="projectType" value="Landing Page" data-price="5" data-days="3" checked />
+            <div>
+              <strong>Landing Page</strong>
+              <span>1 página optimizada para conversión (3 días)</span>
+            </div>
+            <span class="price">$5</span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="projectType" value="Sitio Corporativo" data-price="10" data-days="7" />
+            <div>
+              <strong>Sitio Corporativo</strong>
+              <span>Hasta 5 secciones + contacto (7 días)</span>
+            </div>
+            <span class="price">$10</span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="projectType" value="Catálogo Web" data-price="15" data-days="12" />
+            <div>
+              <strong>Catálogo Web</strong>
+              <span>Exhibición de productos con filtros (12 días)</span>
+            </div>
+            <span class="price">$15</span>
+          </label>
+        </div>
+
+        <h2>2. Servicios Adicionales</h2>
+        <div class="options-group" id="extras">
+          <label class="option-card">
+            <input type="checkbox" class="extra-item" value="Dominio + Hosting (1 año)" data-price="5" data-days="1" />
+            <div>
+              <strong>Dominio + Hosting (1 año)</strong>
+              <span>Registro .com y configuración de servidor</span>
+            </div>
+            <span class="price">+$5</span>
+          </label>
+
+          <label class="option-card">
+            <input type="checkbox" class="extra-item" value="Formulario + WhatsApp" data-price="2" data-days="1" />
+            <div>
+              <strong>Formulario + Botón WhatsApp</strong>
+              <span>Integración directa para recibir clientes</span>
+            </div>
+            <span class="price">+$2</span>
+          </label>
+
+          <label class="option-card">
+            <input type="checkbox" class="extra-item" value="SEO Básico y Velocidad" data-price="3" data-days="2" />
+            <div>
+              <strong>SEO Básico y Velocidad</strong>
+              <span>Metadatos, etiquetas y optimización de carga</span>
+            </div>
+            <span class="price">+$3</span>
+          </label>
+        </div>
+
+        <h2>3. Tasa de Cambio (Opcional)</h2>
+        <div class="rate-box">
+          <label for="exchange-rate">Tasa referencial (Bs por 1 USD):</label>
+          <input type="number" id="exchange-rate" step="0.01" min="0" placeholder="Ej: 50.00" />
+        </div>
+      </section>
+
+      <!-- Panel de Resumen y Contacto -->
+      <aside class="card summary-card">
+        <h2>Resumen de Cotización</h2>
+        <div class="summary-details">
+          <p><strong>Proyecto:</strong> <span id="summary-type">Landing Page</span></p>
+          <p><strong>Extras incluidos:</strong></p>
+          <ul id="summary-extras">
+            <li>Ninguno</li>
+          </ul>
+          <p><strong>Tiempo estimado:</strong> <span id="summary-days">3 días hábiles</span></p>
+        </div>
+
+        <div class="total-box">
+          <span>Total estimado:</span>
+          <strong id="total-usd">$5</strong>
+          <small id="total-local" class="local-amount"></small>
+        </div>
+
+        <div class="client-box">
+          <h3>Tus datos para contactarte</h3>
+          <input type="text" id="client-name" placeholder="Tu nombre o negocio" />
+          <input type="text" id="client-contact" placeholder="Tu WhatsApp o correo electrónico" />
+          <textarea id="client-notes" rows="2" placeholder="Detalles extra o dudas (opcional)"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="whatsapp-btn" class="btn whatsapp">Enviar por WhatsApp</button>
+          <button type="button" id="email-btn" class="btn email">Enviar por Correo</button>
+          <button type="button" id="copy-btn" class="btn primary">Copiar presupuesto</button>
+          <button type="button" id="reset-btn" class="btn secondary">Reiniciar</button>
+        </div>
+        <p id="copy-feedback" class="feedback"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
